@@ -25,7 +25,7 @@ public class Main {
         flightControler.init();
         FlightSearchConditionDto flightSearchConditionDto = new FlightSearchConditionDto();
         flightSearchConditionDto.startPoint = "Mumbai";
-        flightSearchConditionDto.endPoint = "blore";
+        flightSearchConditionDto.endPoint = "bloree";
         flightSearchConditionDto.companyName ="Air India";
 
 

@@ -23,23 +23,34 @@ public class FlightControler {
         flights.add(new Flight(5, "Mumbai", "Gujrat", 3223, new CompanyDetails(1, "Indigo"), new ArrayList<>()));
         flights.add(new Flight(6, "Mumbai", "Hyd", 3223,  new CompanyDetails(1, "Indigo"), new ArrayList<>()));
 
-
     }
 
     public List<Flight>  searchFlightDetails(FlightSearchConditionDto flightSearchCondition){
         //validation logic
             List<Flight> response = new ArrayList<>();
-            for(Flight flight : flights){
-                if(flight.startingPoint.equals(flightSearchCondition.startPoint)
-                        && flight.destinationPoint.equals(flightSearchCondition.endPoint)
-                && flight.companyDetails.companyName.equals(flightSearchCondition.companyName)){
+            for(Flight flight : flights) {
+
+                if (flightSearchCondition.startPoint != null && flight.startingPoint.equalsIgnoreCase(flightSearchCondition.startPoint)) { //equalsIgnoreCase
                     response.add(flight);
                 }
             }
+            List<Flight> response1 = new ArrayList<>();
+            for(Flight flight : response){
+                if(flightSearchCondition.endPoint != null && flight.destinationPoint.equalsIgnoreCase(flightSearchCondition.endPoint)){
+                    response1.add(flight);
+                }
+            }
 
-            return response;
+            List<Flight> response2 = new ArrayList<>();
+            for(Flight flight : response1){
+                if(flightSearchCondition.companyName != null && flight.companyDetails.companyName.
+                        equalsIgnoreCase(flightSearchCondition.companyName)){
+                    response2.add(flight);
+                }
+            }
+
+            return  response2;
+            }
     }
 
 
-
-}
